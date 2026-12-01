@@ -208,6 +208,17 @@ def bot_invite_url(client_id: str, guild_id: str | None = None,
     return url
 
 
+def user_install_url(client_id: str) -> str:
+    """Instalación de la aplicación en la cuenta (user install)."""
+    params = {
+        "client_id": client_id,
+        "integration_type": "1",
+        "scope": "applications.commands",
+    }
+    return "https://discord.com/oauth2/authorize?" + urllib.parse.urlencode(params)
+
+
+
 class _CallbackServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True

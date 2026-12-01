@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .automod import AutomodPage
+from .account import AccountPage
 from .base import Page
 from .channels import ChannelsPage
 from .dashboard import DashboardPage
@@ -16,12 +17,13 @@ from .webhooks import WebhooksPage
 PAGE_CLASSES = [
     DashboardPage, ChannelsPage, RolesPage, MembersPage,
     ModerationPage, AutomodPage, InvitesPage,
-    EmojisPage, WebhooksPage, SettingsPage,
+    EmojisPage, WebhooksPage, SettingsPage, AccountPage,
 ]
 
 PAGE_BY_KEY = {page.key: page for page in PAGE_CLASSES}
 
 NAV_GROUPS = [
+    ("Cuenta", ["account"]),
     ("Gestión", ["dashboard", "channels", "roles", "members"]),
     ("Moderación", ["moderation", "automod", "invites"]),
     ("Configuración", ["emojis", "webhooks", "settings"]),
